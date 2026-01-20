@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3 uid="uid://c0fg1b06h5e1v"]
+
+[ext_resource type="Texture2D" uid="uid://dum8lqjflt42x" path="res://assets/Sprites/PartyFaceEmoji.png" id="1_02ohv"]
+
+[node name="player_character" type="CharacterBody2D"]
+
+[node name="player_sprite" type="Sprite2D" parent="."]
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("1_02ohv")
+
+[node name="launch_line" type="Line2D" parent="player_sprite"]
+position = Vector2(1266.6666, 0)
+points = PackedVector2Array(-566.6666, 0, 4860, 0)
+width = 100.0
+default_color = Color(0.35719082, 0.35719085, 0.3571908, 1)

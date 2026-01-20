@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://cfhtpbgyk1iy1"]
+
+[ext_resource type="Script" uid="uid://r4hgvhj6cay2" path="res://launch_area.gd" id="1_jv7li"]
+[ext_resource type="Texture2D" uid="uid://b41nveda8el6s" path="res://assets/Sprites/EyeRollEmoji.png" id="2_0eq5v"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_oimy4"]
+radius = 33.136078
+
+[node name="launch_area" type="Area2D"]
+script = ExtResource("1_jv7li")
+
+[node name="launch_body" type="CharacterBody2D" parent="."]
+
+[node name="launch_collision" type="CollisionShape2D" parent="launch_body"]
+scale = Vector2(1.0000001, 1.0000001)
+shape = SubResource("CircleShape2D_oimy4")
+
+[node name="sprite" type="Sprite2D" parent="launch_body"]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_0eq5v")
+
+[node name="launch_ball" type="Node2D" parent="."]

@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3 uid="uid://blm3panbpdeum"]
+
+[ext_resource type="Script" uid="uid://cg77hbt5g2nmy" path="res://roll_area.gd" id="1_ei2xb"]
+[ext_resource type="Texture2D" uid="uid://b41nveda8el6s" path="res://assets/Sprites/EyeRollEmoji.png" id="2_vblde"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mi614"]
+radius = 29.068884
+
+[node name="roll_area" type="Area2D"]
+script = ExtResource("1_ei2xb")
+
+[node name="roll_ball" type="Node2D" parent="."]
+
+[node name="roll_collision2" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_mi614")
+
+[node name="roll_body" type="CharacterBody2D" parent="."]
+
+[node name="sprite" type="Sprite2D" parent="roll_body"]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_vblde")
+
+[node name="roll_collision" type="CollisionShape2D" parent="roll_body"]
+shape = SubResource("CircleShape2D_mi614")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="arrived" from="." to="." method="_on_arrived"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

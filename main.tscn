@@ -1,0 +1,37 @@
+[gd_scene load_steps=5 format=3 uid="uid://bo2ror4hc0u2q"]
+
+[ext_resource type="PackedScene" uid="uid://c0fg1b06h5e1v" path="res://player_character.tscn" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://7in8uqj0pn4l" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://cr6pl1jro6y81" path="res://path_line.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://d3ffo6xo3ya8l" path="res://hud.tscn" id="4_1bvp3"]
+
+[node name="main" type="Node2D"]
+script = ExtResource("1_h2yge")
+
+[node name="hud" parent="." instance=ExtResource("4_1bvp3")]
+
+[node name="player_character" parent="." instance=ExtResource("1_0xm2m")]
+position = Vector2(939, 678)
+
+[node name="path_drawn" type="Line2D" parent="."]
+position = Vector2(-22.563843, 1.1334496)
+
+[node name="path_line" parent="." instance=ExtResource("2_h2yge")]
+position = Vector2(-22.563843, 1.1334496)
+
+[node name="launch_timer" type="Timer" parent="."]
+
+[node name="roll_timer" type="Timer" parent="."]
+
+[node name="speedrun_timer" type="Timer" parent="."]
+
+[node name="kill_timer" type="Timer" parent="."]
+process_mode = 3
+
+[node name="wait_timer" type="Timer" parent="."]
+process_mode = 3
+
+[connection signal="timeout" from="launch_timer" to="." method="_on_launch_timer_timeout"]
+[connection signal="timeout" from="roll_timer" to="." method="_on_roll_timer_timeout"]
+[connection signal="timeout" from="kill_timer" to="." method="_on_kill_timer_timeout"]
+[connection signal="timeout" from="wait_timer" to="." method="_on_wait_timer_timeout"]

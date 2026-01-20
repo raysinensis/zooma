@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://d3ffo6xo3ya8l"]
+
+[node name="hud" type="CanvasLayer"]
+
+[node name="score" type="Label" parent="."]
+offset_left = 1608.0
+offset_top = -3.0
+offset_right = 1654.0
+offset_bottom = 107.0
+theme_override_font_sizes/font_size = 80
+text = "0"
+
+[node name="full_progress" type="ProgressBar" parent="."]
+offset_right = 1067.0
+offset_bottom = 86.0
+theme_override_font_sizes/font_size = 80
+
+[node name="combo" type="Label" parent="."]
+offset_left = 690.0
+offset_top = 784.0
+offset_right = 1015.0
+offset_bottom = 894.0
+theme_override_font_sizes/font_size = 50
+text = "COMBO!"
